@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For Mufaddal ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Georgia,serif;
+  background:linear-gradient(135deg,#3a0000,#8b0000);
+  color:white;
+  text-align:center;
+  overflow-x:hidden;
+}
+section{
+  min-height:100vh;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  padding:20px;
+}
+section.active{display:flex;}
+.card{
+  background:rgba(255,255,255,0.12);
+  padding:30px;
+  border-radius:20px;
+  max-width:600px;
+}
+button{
+  background:#ff4d6d;
+  border:none;
+  padding:14px 30px;
+  color:white;
+  font-size:18px;
+  border-radius:30px;
+  cursor:pointer;
+  margin:10px;
+}
+#yesBtn{
+  transition:transform .3s ease,box-shadow .3s ease;
+}
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:15px;
+}
+img,video{
+  width:100%;
+  border-radius:15px;
+}
+figcaption{
+  font-size:14px;
+  color:#ffd6e0;
+  margin-top:5px;
+}
+.hearts::before{
+  content:"❤️ 💕 💖 💗 💓";
+  position:fixed;
+  top:-10%;
+  left:0;
+  width:100%;
+  height:100%;
+  animation:floatHearts 12s linear infinite;
+  opacity:.3;
+  pointer-events:none;
+}
+@keyframes floatHearts{
+  0%{transform:translateY(0);}
+  100%{transform:translateY(120vh);}
+}
+</style>
+</head>
+
+<body>
+<div class="hearts"></div>
+
+<!-- 🎶 MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="athousandyears.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🔐 PASSWORD -->
+<section class="active" id="lock">
+  <div class="card">
+    <h1>Only for Mufaddal 💍</h1>
+    <p>Enter the password to unlock my heart ❤️</p>
+    <input id="pass" type="password" placeholder="Password"
+      style="padding:12px;border-radius:20px;border:none;text-align:center;">
+    <br><br>
+    <button onclick="checkPass()">Unlock ❤️</button>
+    <p id="error"></p>
+  </div>
+</section>
+
+<!-- 💌 INTRO -->
+<section id="page1">
+  <h1>POV: It’s Propose Day 😌</h1>
+  <h2>And I made this just for you ❤️</h2>
+  <button onclick="goTo('page2')">Open My Heart 💌</button>
+</section>
+
+<!-- 💍 QUESTION -->
+<section id="page2">
+  <div class="card">
+    <h1>Will you be mine forever? 💍</h1>
+    <button id="yesBtn" onclick="yesClicked()">YES 😍</button>
+    <button id="noBtn">NO 😜</button>
+    <p>Hint: there’s only one right answer 😉</p>
+  </div>
+</section>
+
+<!-- ❤️ MESSAGE -->
+<section id="page3">
+  <div class="card">
+    <h1>Happy Propose Day 💍</h1>
+    <p>
+      8th February 2026 🤍<br><br>
+      I choose you, again and again.<br>
+      You are my home. My forever.
+    </p>
+    <button onclick="goTo('countdown')">Continue ❤️</button>
+  </div>
+</section>
+
+<!-- ⏳ TIMER -->
+<section id="countdown">
+  <h2>Time Since I Chose You ❤️</h2>
+  <h1 id="timer"></h1>
+  <button onclick="goTo('menu')">Something for You 💝</button>
+</section>
+
+<!-- 💝 MENU -->
+<section id="menu">
+  <div class="card">
+    <button onclick="goTo('gallery')">📸 Our Memories</button>
+    <button onclick="goTo('letter')">💌 My Heart</button>
+    <button onclick="goTo('video')">🎥 Just for You</button>
+  </div>
+</section>
+
+<!-- 📸 GALLERY -->
+<section id="gallery">
+  <h2>Our Memories ❤️</h2>
+  <div class="gallery">
+    <figure><img src="photo1.jpg"><figcaption>Sweet Hello</figcaption></figure>
+    <figure><img src="photo2.jpg"><figcaption>Our Smile</figcaption></figure>
+    <figure><img src="photo3.jpg"><figcaption>Perfect Day</figcaption></figure>
+    <figure><img src="photo4.jpg"><figcaption>Only Us</figcaption></figure>
+    <figure><img src="photo5.jpg"><figcaption>My Home</figcaption></figure>
+    <figure><img src="photo6.jpg"><figcaption>Forever Us</figcaption></figure>
+  </div>
+  <button onclick="goTo('menu')">Back</button>
+</section>
+
+<!-- 💌 LETTER -->
+<section id="letter">
+  <div class="card">
+    <h2>My Heart to Yours 💌</h2>
+    <p>
+      We chose each other on 19 March 2017.<br><br>
+      Through patience and prayers,<br>
+      we never gave up.<br><br>
+      Forever yours,<br>
+      Umme ❤️
+    </p>
+    <button onclick="goTo('menu')">Back</button>
+  </div>
+</section>
+
+<!-- 🎥 VIDEO -->
+<section id="video">
+  <h2>Just for You ❤️</h2>
+  <video controls>
+    <source src="https://drive.google.com/uc?export=download&id=1lWXOJGmd9BN3Atf5-3ICyI8HKMkJDriQ" type="video/mp4">
+  </video>
+  <button onclick="goTo('final')">One Last Thing 💍</button>
+</section>
+
+<!-- 💍 FINAL -->
+<section id="final">
+  <h1>Forever to Go ❤️</h1>
+  <video controls>
+    <source src="https://drive.google.com/uc?export=download&id=1v4cG3cZOf_RRWnVyj-wFI32yzpiK4SSu" type="video/mp4">
+  </video>
+  <br><br>
+  <a href="https://wa.me/?text=I%20said%20YES%20❤️%20Forever%20with%20you,%20Mufaddal." target="_blank">
+    <button>💌 Tell Umme</button>
+  </a>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+function goTo(id){
+  document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function checkPass(){
+  if(document.getElementById("pass").value==="apsep2716"){
+    goTo("page1");
+    document.getElementById("bgMusic").play();
+  } else {
+    document.getElementById("error").innerText="Wrong password 😜";
+  }
+}
+
+let yesSize=1;
+const yesBtn=document.getElementById("yesBtn");
+const noBtn=document.getElementById("noBtn");
+
+noBtn.addEventListener("click",()=>{
+  yesSize+=0.25;
+  yesBtn.style.transform=`scale(${yesSize})`;
+  yesBtn.style.boxShadow=`0 0 ${20*yesSize}px #ff4d6d`;
+});
+
+function yesClicked(){
+  confetti({particleCount:180,spread:100});
+  setTimeout(()=>goTo("page3"),1200);
+}
+
+const startDate=new Date("2017-03-19");
+setInterval(()=>{
+  const now=new Date();
+  const diff=now-startDate;
+  document.getElementById("timer").innerText=
+    Math.floor(diff/86400000)+" days "+
+    Math.floor(diff/3600000%24)+" hrs "+
+    Math.floor(diff/60000%60)+" mins";
+},1000);
+</script>
+
+</body>
+</html>
